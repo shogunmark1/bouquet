@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2a1c1d" />
+    <meta
+      name="description"
+      content="A birthday bouquet for Zurie."
+    />
+    <title>Happy Birthday, Zurie</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Italiana&display=swap');
+
+      :root {
+        --ink: #fff4eb;
+        --muted: rgba(255, 244, 235, 0.72);
+        --shadow: rgba(61, 21, 31, 0.42);
+        --page: #2a1c1d;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { min-height: 100%; }
+
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family: "DM Mono", monospace;
+        overflow: hidden;
+      }
+
+      main {
+        position: relative;
+        display: grid;
+        width: 100vw;
+        height: 100dvh;
+        min-height: 34rem;
+        place-items: center;
+        isolation: isolate;
+      }
+
+      .bouquet {
+        position: absolute;
+        z-index: -1;
+        width: min(100vw, 45rem);
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: saturate(1.04) contrast(1.02);
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      main::after {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(26, 14, 18, 0.58) 0%, transparent 29%, transparent 64%, rgba(26, 14, 18, 0.58) 100%),
+          radial-gradient(ellipse at center, transparent 45%, rgba(19, 10, 13, 0.32) 100%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .greeting {
+        align-self: start;
+        margin-top: clamp(2.5rem, 10vh, 6.5rem);
+        padding: 0 1.5rem;
+        text-align: center;
+        text-shadow: 0 0.12rem 1.2rem var(--shadow);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Italiana, Georgia, serif;
+        font-size: clamp(2.6rem, 10vw, 5.75rem);
+        font-weight: 400;
+        letter-spacing: 0.015em;
+        line-height: 0.9;
+      }
+
+      .occasion {
+        display: block;
+        margin-bottom: 0.75rem;
+        color: var(--muted);
+        font-size: clamp(0.62rem, 2.5vw, 0.78rem);
+        font-weight: 500;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+      }
+
+      .from {
+        align-self: end;
+        margin-bottom: clamp(1.8rem, 6vh, 4rem);
+        color: var(--muted);
+        font-size: clamp(0.65rem, 2.2vw, 0.8rem);
+        letter-spacing: 0.13em;
+        text-shadow: 0 0.12rem 1rem var(--shadow);
+      }
+
+      @media (min-width: 46rem) {
+        .bouquet { width: min(100vw, 54rem); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bouquet { animation-play-state: paused; }
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-label="A birthday bouquet for Zurie">
+      <img class="bouquet" src="tulip_bouquet_animated.gif" alt="An animated bouquet of pink tulips" />
+      <header class="greeting">
+        <span class="occasion">For your special day</span>
+        <h1>Happy Birthday<br />Zurie</h1>
+      </header>
+      <footer class="from">By Shogun</footer>
+    </main>
+  </body>
+</html>
