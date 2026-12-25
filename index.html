@@ -3,120 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2a1c1d" />
-    <meta
-      name="description"
-      content="A birthday bouquet for Zurie."
-    />
-    <title>Happy Birthday, Zurie</title>
+    <meta name="theme-color" content="#130d1c" />
+    <meta name="description" content="Sixteen animated birthday bouquets for Zurie." />
+    <title>Zurie's Bouquet Garden</title>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Italiana&display=swap');
-
-      :root {
-        --ink: #fff4eb;
-        --muted: rgba(255, 244, 235, 0.72);
-        --shadow: rgba(61, 21, 31, 0.42);
-        --page: #2a1c1d;
-      }
-
-      * { box-sizing: border-box; }
-
-      html, body { min-height: 100%; }
-
-      body {
-        margin: 0;
-        background: var(--page);
-        color: var(--ink);
-        font-family: "DM Mono", monospace;
-        overflow: hidden;
-      }
-
-      main {
-        position: relative;
-        display: grid;
-        width: 100vw;
-        height: 100dvh;
-        min-height: 34rem;
-        place-items: center;
-        isolation: isolate;
-      }
-
-      .bouquet {
-        position: absolute;
-        z-index: -1;
-        width: min(100vw, 45rem);
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        filter: saturate(1.04) contrast(1.02);
-        user-select: none;
-        -webkit-user-drag: none;
-      }
-
-      main::after {
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        background:
-          linear-gradient(180deg, rgba(26, 14, 18, 0.58) 0%, transparent 29%, transparent 64%, rgba(26, 14, 18, 0.58) 100%),
-          radial-gradient(ellipse at center, transparent 45%, rgba(19, 10, 13, 0.32) 100%);
-        content: "";
-        pointer-events: none;
-      }
-
-      .greeting {
-        align-self: start;
-        margin-top: clamp(2.5rem, 10vh, 6.5rem);
-        padding: 0 1.5rem;
-        text-align: center;
-        text-shadow: 0 0.12rem 1.2rem var(--shadow);
-      }
-
-      h1 {
-        margin: 0;
-        font-family: Italiana, Georgia, serif;
-        font-size: clamp(2.6rem, 10vw, 5.75rem);
-        font-weight: 400;
-        letter-spacing: 0.015em;
-        line-height: 0.9;
-      }
-
-      .occasion {
-        display: block;
-        margin-bottom: 0.75rem;
-        color: var(--muted);
-        font-size: clamp(0.62rem, 2.5vw, 0.78rem);
-        font-weight: 500;
-        letter-spacing: 0.26em;
-        text-transform: uppercase;
-      }
-
-      .from {
-        align-self: end;
-        margin-bottom: clamp(1.8rem, 6vh, 4rem);
-        color: var(--muted);
-        font-size: clamp(0.65rem, 2.2vw, 0.8rem);
-        letter-spacing: 0.13em;
-        text-shadow: 0 0.12rem 1rem var(--shadow);
-      }
-
-      @media (min-width: 46rem) {
-        .bouquet { width: min(100vw, 54rem); }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .bouquet { animation-play-state: paused; }
-      }
+      :root { --paper:#fff7f0; --ink:#190e1d; --line:rgba(255,247,240,.3); --glass:rgba(16,9,23,.37); }
+      * { box-sizing:border-box; }
+      html, body { min-height:100%; }
+      body { margin:0; overflow:hidden; color:var(--paper); background:#130d1c; font-family:"DM Mono", monospace; }
+      button { font:inherit; }
+      #garden { position:relative; min-height:100dvh; isolation:isolate; overflow:hidden; }
+      #scene { position:absolute; inset:0; width:100%; height:100%; z-index:-2; }
+      #veil { position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg,rgba(8,5,14,.58),transparent 32%,transparent 61%,rgba(8,5,14,.72)),radial-gradient(ellipse at 50% 48%, transparent 22%,rgba(5,3,10,.33) 100%); }
+      .topline { position:absolute; inset:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:clamp(1rem,3vw,2.25rem); }
+      .mark, .current { font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; }
+      .mark { opacity:.76; }
+      .current { max-width:46vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right; }
+      .message { position:absolute; top:clamp(4.3rem,12vh,7.5rem); left:50%; width:min(90vw,48rem); transform:translateX(-50%); text-align:center; text-shadow:0 .2rem 1.5rem rgba(0,0,0,.55); }
+      .message p { margin:0 0 .9rem; font-size:clamp(.59rem,1.7vw,.76rem); letter-spacing:.28em; text-transform:uppercase; opacity:.82; }
+      h1 { margin:0; font:400 clamp(2.8rem,10vw,7.8rem)/.83 Italiana,Georgia,serif; letter-spacing:.02em; }
+      .controls { position:absolute; bottom:clamp(1.3rem,4vh,2.7rem); left:50%; display:flex; align-items:end; justify-content:space-between; gap:1rem; width:min(94vw,67rem); transform:translateX(-50%); }
+      .author { margin:0; font-size:clamp(.6rem,1.6vw,.75rem); letter-spacing:.16em; opacity:.78; text-shadow:0 .1rem 1rem #000; }
+      .choose { min-width:15rem; padding:.95rem 1rem; border:1px solid var(--line); color:var(--paper); background:var(--glass); backdrop-filter:blur(10px); cursor:pointer; text-align:left; transition:background .2s,transform .2s; }
+      .choose:hover, .choose:focus-visible { background:rgba(255,255,255,.16); transform:translateY(-2px); outline:0; }
+      .choose small { display:block; margin-bottom:.22rem; font-size:.58rem; letter-spacing:.14em; opacity:.7; text-transform:uppercase; }
+      .choose span { display:flex; justify-content:space-between; align-items:center; font-size:.74rem; letter-spacing:.04em; }
+      .chooser { position:absolute; z-index:5; inset:0; display:grid; place-items:center; padding:1rem; background:rgba(9,5,14,.64); opacity:0; pointer-events:none; transition:opacity .28s ease; backdrop-filter:blur(14px); }
+      .chooser.open { opacity:1; pointer-events:auto; }
+      .panel { width:min(94vw,73rem); max-height:min(84dvh,48rem); overflow:auto; padding:clamp(1.15rem,3.5vw,2.5rem); border:1px solid rgba(255,255,255,.24); background:rgba(23,12,31,.81); box-shadow:0 1.4rem 6rem rgba(0,0,0,.4); }
+      .panel-head { display:flex; align-items:start; justify-content:space-between; gap:1rem; margin-bottom:1.4rem; }
+      .panel h2 { margin:0 0 .38rem; font:400 clamp(1.8rem,4vw,3rem)/.9 Italiana,Georgia,serif; }
+      .panel-head p { margin:0; font-size:.66rem; letter-spacing:.08em; line-height:1.65; opacity:.72; }
+      .close { border:0; color:var(--paper); background:transparent; font-size:1.5rem; cursor:pointer; line-height:1; }
+      #list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; }
+      .option { min-height:7rem; padding:.85rem; border:1px solid rgba(255,255,255,.13); color:var(--paper); background:rgba(255,255,255,.045); cursor:pointer; text-align:left; transition:background .18s,border-color .18s,transform .18s; }
+      .option:hover, .option:focus-visible, .option[aria-pressed="true"] { border-color:var(--accent); background:rgba(255,255,255,.14); outline:0; transform:translateY(-2px); }
+      .option b { display:block; margin-bottom:.8rem; color:var(--accent); font-size:.58rem; letter-spacing:.15em; }
+      .option span { display:block; font:400 1.15rem/1 Italiana,Georgia,serif; }
+      .option small { display:block; margin-top:.45rem; font-size:.55rem; letter-spacing:.08em; opacity:.65; text-transform:uppercase; }
+      @media (max-width:44rem) { #list { grid-template-columns:repeat(2,minmax(0,1fr)); } .option { min-height:6.2rem; } .controls { align-items:center; } .choose { min-width:0; width:11.5rem; } .message { top:11vh; } }
+      @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; } }
     </style>
   </head>
   <body>
-    <main aria-label="A birthday bouquet for Zurie">
-      <img class="bouquet" src="tulip_bouquet_animated.gif" alt="An animated bouquet of pink tulips" />
-      <header class="greeting">
-        <span class="occasion">For your special day</span>
-        <h1>Happy Birthday<br />Zurie</h1>
-      </header>
-      <footer class="from">By Shogun</footer>
+    <main id="garden" aria-label="A garden of birthday bouquets for Zurie">
+      <canvas id="scene" aria-hidden="true"></canvas><div id="veil"></div>
+      <div class="topline"><span class="mark">Zurie's garden · 16 moving studies</span><span class="current" id="current"></span></div>
+      <header class="message"><p>A little garden, made for you</p><h1>Happy Birthday<br />Zurie</h1></header>
+      <div class="controls"><p class="author">By Shogun</p><button class="choose" id="open" type="button" aria-haspopup="dialog"><small>Choose a bouquet</small><span id="choice">Tulip bouquet <b aria-hidden="true">↗</b></span></button></div>
+      <section class="chooser" id="chooser" aria-hidden="true" aria-label="Choose a bouquet" role="dialog" aria-modal="true">
+        <div class="panel"><div class="panel-head"><div><h2>Pick a moment</h2><p>Sixteen original, living scenes for one birthday.</p></div><button class="close" id="close" type="button" aria-label="Close bouquet picker">×</button></div><div id="list"></div></div>
+      </section>
     </main>
+    <script>
+      (() => {
+        const studies = [
+          ['Lavender bouquet','violet mist','lavender',['#1c1235','#7c57d8','#ddc6ff']], ['Sunflower bouquet','amber morning','sunflower',['#281605','#dc8e19','#ffe090']], ['Starlit roses','comet night','rose',['#080d28','#b33d6d','#ffd0e3']], ['Lily of the valley','golden bell light','lily',['#10242a','#b6dbc3','#fff2a7']], ['Butterfly blossoms','champagne flight','butterfly',['#1e1728','#e4b7a8','#ffe8ba']], ['Luminous peonies','threads of light','peony',['#190d25','#e56d9b','#ffd7e8']], ['Peony bouquet','floating petals','peony',['#241019','#e96883','#ffcabd']], ['Daisy bouquet','from dawn to gold','daisy',['#1e2a19','#e2b22e','#fff7d6']], ['Ribbon heart','pink neon ribbon','heart',['#1b0920','#f052a2','#ffc3de']], ['Kokina bouquet','winter berry light','berry',['#142330','#bb3545','#eaf6ff']], ['Opal tulips','mother-of-pearl','tulip',['#0e1025','#c48ee8','#c2f7ff']], ['Moonlit sakura','full moon bloom','sakura',['#181026','#de9bc8','#f7e9ff']], ['Tulip bouquet','sunset paper','tulip',['#2a1b1b','#eb6382','#ffe1bd']], ['Glowing lilies','pink glass glow','lily',['#170c20','#fa7cac','#ffd3e2']], ['Love heart','words in orbit','heart',['#180b20','#f39fc1','#fff0f5']], ['Lily bouquet','butterfly dust','lily',['#17203c','#c98aae','#b9e4ff']]
+        ].map((s,i)=>({number:String(i+1).padStart(2,'0'),name:s[0],note:s[1],kind:s[2],colors:s[3]}));
+        const canvas=document.querySelector('#scene'), ctx=canvas.getContext('2d'), list=document.querySelector('#list');
+        const picker=document.querySelector('#chooser'), open=document.querySelector('#open'), close=document.querySelector('#close'), current=document.querySelector('#current'), choice=document.querySelector('#choice');
+        let selected=12,width=0,height=0,ratio=1,start=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hashIndex=()=>{const n=Number(location.hash.replace('#',''));return Number.isInteger(n)&&n>0&&n<=studies.length?n-1:12}; selected=hashIndex();
+        const hex=(h,a=1)=>{const x=h.slice(1),n=parseInt(x,16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+        function seed(n){return()=> (n=Math.imul(48271,n)%2147483647)/2147483647}
+        function build(){list.innerHTML='';studies.forEach((s,i)=>{const b=document.createElement('button');b.className='option';b.type='button';b.style.setProperty('--accent',s.colors[2]);b.setAttribute('aria-pressed',String(i===selected));b.innerHTML=`<b>${s.number}</b><span>${s.name}</span><small>${s.note}</small>`;b.addEventListener('click',()=>select(i));list.append(b)})}
+        function select(i){selected=i;start=performance.now();location.hash=String(i+1);const s=studies[i];current.textContent=`${s.number} / 16 — ${s.name}`;choice.innerHTML=`${s.name} <b aria-hidden="true">↗</b>`;document.querySelectorAll('.option').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));picker.classList.remove('open');picker.setAttribute('aria-hidden','true');open.focus()}
+        function toggle(show){picker.classList.toggle('open',show);picker.setAttribute('aria-hidden',String(!show));if(show)close.focus()}
+        open.addEventListener('click',()=>toggle(true));close.addEventListener('click',()=>toggle(false));picker.addEventListener('click',e=>{if(e.target===picker)toggle(false)});addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});addEventListener('hashchange',()=>{const i=hashIndex();if(i!==selected)select(i)});
+        function resize(){ratio=Math.min(devicePixelRatio||1,2);width=innerWidth;height=innerHeight;canvas.width=width*ratio;canvas.height=height*ratio;canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(ratio,0,0,ratio,0,0)}addEventListener('resize',resize,{passive:true});resize();build();select(selected);
+        function flower(x,y,r,kind,c,t,twist){ctx.save();ctx.translate(x,y);ctx.rotate(twist);const petals=kind==='daisy'?13:kind==='sunflower'?18:kind==='lily'?6:kind==='heart'?2:8;for(let j=0;j<petals;j++){const a=j*Math.PI*2/petals;ctx.save();ctx.rotate(a);ctx.fillStyle=hex(c,kind==='heart'?.84:.76);ctx.beginPath();if(kind==='lily'){ctx.ellipse(0,-r*.62,r*.26,r*.82,0,0,Math.PI*2)}else if(kind==='heart'){ctx.moveTo(0,-r*.15);ctx.bezierCurveTo(-r,-r,-r,-r*.2,0,r*.9);ctx.bezierCurveTo(r,-r*.2,r,-r,0,-r*.15)}else{ctx.ellipse(0,-r*.48,r*.30,r*.78,0,0,Math.PI*2)}ctx.fill();ctx.restore()}if(kind!=='heart'){ctx.fillStyle=kind==='sunflower'?'#4d270a':kind==='daisy'?'#efb52e':hex(c,.85);ctx.beginPath();ctx.arc(0,0,r*.27,0,Math.PI*2);ctx.fill()}ctx.restore()}
+        function draw(now){const s=studies[selected],t=(now-start)/1000,rng=seed(selected*193+43),motion=reduced?0:t;ctx.clearRect(0,0,width,height);const gradient=ctx.createLinearGradient(0,0,width,height);gradient.addColorStop(0,s.colors[0]);gradient.addColorStop(1,'#050408');ctx.fillStyle=gradient;ctx.fillRect(0,0,width,height);const glow=ctx.createRadialGradient(width*.5,height*.53,0,width*.5,height*.53,Math.max(width,height)*.62);glow.addColorStop(0,hex(s.colors[2],.28));glow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);const cx=width*.5,base=height*.82,count=s.kind==='heart'?1:s.kind==='lavender'?35:s.kind==='berry'?28:11;ctx.lineCap='round';for(let i=0;i<count;i++){const p=(i/(count-1||1)-.5),topX=cx+p*width*.48+Math.sin(motion*.75+i)*9,topY=height*(s.kind==='lavender'?.30:.36)+rng()*height*.22,sway=Math.sin(motion*.9+i*.7)*13;ctx.strokeStyle=hex('#8aaa69',.78);ctx.lineWidth=Math.max(1,width*.0032);ctx.beginPath();ctx.moveTo(cx+p*width*.12,base);ctx.quadraticCurveTo(cx+p*width*.28+sway,(base+topY)*.52,topX,topY);ctx.stroke();if(s.kind==='lavender'||s.kind==='berry'){for(let k=0;k<6;k++){const yy=topY+k*7;ctx.fillStyle=hex(s.kind==='berry'?s.colors[1]:s.colors[2],.8);ctx.beginPath();ctx.arc(topX+Math.sin(k*2+i)*4,yy,Math.max(2,width*.004),0,Math.PI*2);ctx.fill()}}else if(s.kind!=='heart'){flower(topX,topY,Math.min(width,height)*(.045+rng()*.025),s.kind,s.colors[1],motion,i*.8)}}if(s.kind==='heart')flower(cx,height*.5,Math.min(width,height)*.18,'heart',s.colors[1],motion,motion*.15);for(let i=0;i<72;i++){const x=rng()*width,y=(rng()*height+motion*(12+(i%3)*8))%height,size=1+rng()*2;ctx.fillStyle=hex(s.colors[2],.18+rng()*.55);ctx.fillRect(x,y,size,size)}if(s.kind==='butterfly'||s.kind==='sakura'||selected===15){for(let i=0;i<8;i++){const a=motion*.42+i*2.1,x=cx+Math.cos(a)*width*(.18+i*.013),y=height*.48+Math.sin(a*1.4)*height*.16;ctx.fillStyle=hex(s.colors[2],.72);ctx.beginPath();ctx.ellipse(x-6,y,7,4,Math.sin(a),0,Math.PI*2);ctx.ellipse(x+6,y,7,4,-Math.sin(a),0,Math.PI*2);ctx.fill()}}requestAnimationFrame(draw)}requestAnimationFrame(draw);
+      })();
+    </script>
   </body>
 </html>
